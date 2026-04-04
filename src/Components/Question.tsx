@@ -10,7 +10,7 @@ export interface QuestionType {
   type QuestionProps = {
     question: QuestionType;
     dispatch: Dispatch<any>,
-    answer:string;
+    answer:any;
   };
 
 
