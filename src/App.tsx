@@ -3,7 +3,7 @@ import { useEffect, useReducer } from 'react'
 import Header from './Components/Header';
 import Main from './Components/Main';
 import Loader from './Components/Loader';
-import Error from './Components/Error';
+import Error from './Components/ErrorFallback';
 import Home from './Components/Home';
 import Question from './Components/Question';
 import NextButton from './Components/NextButton';
@@ -28,7 +28,7 @@ const initialState ={
 
 
 
-const reducer = (state, action)=>{
+const reducer = (state:any, action:any)=>{
 switch(action.type){
 case 'dataReceived':
 return{
@@ -37,7 +37,7 @@ return{
   status:'ready'
 }
 
-case 'dateFailed':
+case 'dataFailed':
   return {
     ...state,
     status: 'error',
@@ -72,7 +72,7 @@ case 'dateFailed':
         }
 
 default:
-  throw new Error('Action unknown')
+  throw new window.Error("Action unknown");
   }
 }
 
