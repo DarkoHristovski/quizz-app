@@ -1,4 +1,4 @@
-const FinishScreen = ({points, maxPossiblePoints}) =>{
+const FinishScreen = ({points, maxPossiblePoints}:any) =>{
 const percentage = (points/maxPossiblePoints) * 100
 
     return(

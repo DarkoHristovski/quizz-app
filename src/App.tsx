@@ -80,7 +80,7 @@ default:
 function App() {
 const [{questions,status, index, answer, points}, dispatch] = useReducer(reducer, initialState);
 const numQuestions = questions.length;
-const maxPossiblePoints = questions.reduce((prev,cur)=>prev+cur.points,0)
+const maxPossiblePoints = questions.reduce((prev: any,cur: any)=>prev+cur.points,0)
 
 
 
@@ -90,7 +90,7 @@ const url:string = 'http://localhost:8000/questions';
     fetch(url)
     .then(res=>res.json())
     .then(data=>dispatch({type:'dataReceived', payload:data}))
-    .catch((err)=>dispatch({type:'dataFailed'}))
+    .catch(() => dispatch({ type: 'dataFailed' }))
   },[])
 
 
