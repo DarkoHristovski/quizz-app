@@ -1,4 +1,6 @@
-interface QuestionType {
+import Options from "./Options";
+import {type Dispatch } from 'react';
+export interface QuestionType {
     question: string;
     options: string[];
     correctOption: number;
@@ -7,17 +9,16 @@ interface QuestionType {
   
   type QuestionProps = {
     question: QuestionType;
+    dispatch: Dispatch<any>,
+    answer:string;
   };
 
 
-const Question = ({question}:QuestionProps) =>{
-console.log(question.question)
+const Question = ({question, dispatch, answer}:QuestionProps) =>{
 return(
     <div>
        <h4> {question.question}</h4>
-       <div className="options">
-        {question.options.map(option=><button key={option} className="btn btn-option">{option}</button>)}
-       </div>
+<Options question={question} answer={answer} dispatch={dispatch} />
         </div>
 )
 
